@@ -322,11 +322,14 @@ pub fn verify_brands(db_path: &Path, required: &[&str]) -> Result<Vec<VerifyResu
         let alias = brand_core_alias(name);
         let found: Option<String> = conn
             .query_row(
-                "SELECT brand_name FROM brands
-                 WHERE brand_name_norm = ?1 OR brand_core_alias = ?2
-                    OR EXISTS (SELECT 1 FROM brand_aliases a
-                               WHERE a.alias_norm = ?1 AND a.brand_id = brands.id)
-                 LIMIT 1",
+                "SELECT brand_name FROM (
+                    SELECT brand_name, id FROM brands WHERE brand_name_norm = ?1
+                    UNION ALL
+                    SELECT brand_name, id FROM brands WHERE brand_core_alias = ?2
+                    UNION ALL
+                    SELECT b.brand_name, b.id FROM brand_aliases a
+                        JOIN brands b ON b.id = a.brand_id WHERE a.alias_norm = ?1
+                 ) LIMIT 1",
                 params![norm, alias],
                 |row| row.get(0),
             )
