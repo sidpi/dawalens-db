@@ -1,0 +1,94 @@
+name: Build and release medicines DB
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to publish"
+        required: false
+        default: db-latest
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "src/**"
+      - "scripts/**"
+      - ".github/workflows/build-and-release-db.yml"
+  schedule:
+    - cron: "0 2 1 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      RELEASE_TAG: ${{ github.event.inputs.release_tag || 'db-latest' }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Python helpers
+        run: pip install --quiet kaggle pyarrow
+
+      - name: Authenticate Kaggle
+        run: |
+          mkdir -p ~/.kaggle
+          if [ -n "$KAGGLE_API_TOKEN" ]; then
+            printf '%s' "$KAGGLE_API_TOKEN" > ~/.kaggle/kaggle.json
+          else
+            printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
+          fi
+          chmod 600 ~/.kaggle/kaggle.json
+
+      - name: Download all source datasets
+        run: |
+          mkdir -p raw/all_india raw/apollo raw/onemg raw/hf
+          kaggle datasets download -d mohamedshuhaib/healtcare-dataset -p ./raw/all_india --unzip
+          kaggle datasets download -d gshreya5/apollo-pharmacy-drug-details-india -p ./raw/apollo --unzip
+          kaggle datasets download -d prothomeshmistry/1mg-medicine-dataset -p ./raw/onemg --unzip
+          curl -fSL "https://huggingface.co/datasets/dmedhi/indian-medicines/resolve/main/data/train-00000-of-00001.parquet" -o ./raw/hf_indian_meds.parquet
+          python3 scripts/export_hf_parquet.py ./raw/hf_indian_meds.parquet ./raw/hf/indian_medicines.csv
+
+      - name: Build compact database
+        run: |
+          cargo run --release -- \
+            --all-india ./raw/all_india \
+            --apollo ./raw/apollo \
+            --onemg ./raw/onemg \
+            --hf ./raw/hf \
+            --janaushadhi ./data/janaushadhi.csv \
+            --overrides ./data/custom_overrides.csv \
+            --out-dir ./dist \
+            --version "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --verify
+
+      - name: Write build summary
+        run: |
+          echo "## DawaLens DB build" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Source row counts" >> "$GITHUB_STEP_SUMMARY"
+          jq -r 'to_entries[] | "- \(.key): \(.value)"' dist/build_stats.json >> "$GITHUB_STEP_SUMMARY"
+          echo "### Manifest" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"- brands: \(.brand_count)\n- aliases: \(.alias_count)\n- generics: \(.generic_count)\n- zst bytes: \(.compressed_bytes)\n- sha256_zst: \(.sha256_zst)"' dist/manifest.json >> "$GITHUB_STEP_SUMMARY"
+          echo "### Conflicts" >> "$GITHUB_STEP_SUMMARY"
+          cat dist/conflicts_summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: db-latest
+          name: db-latest
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/medicines.db.zst
+            dist/manifest.json
+            dist/SHA256SUMS.txt
+            dist/conflicts_summary.md

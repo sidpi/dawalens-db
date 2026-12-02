@@ -1,0 +1,18 @@
+drug_code,generic_name,canonical_composition,release_type,dosage_form,unit_size,mrp_inr
+D001,Telmisartan,Telmisartan 40mg,IR,Tablet,10,12.50
+D002,Telmisartan + Hydrochlorothiazide,Telmisartan 40mg + Hydrochlorothiazide 12.5mg,IR,Tablet,10,17.80
+D003,Amlodipine,Amlodipine 5mg,IR,Tablet,10,10.50
+D004,Atorvastatin,Atorvastatin 10mg,IR,Tablet,10,15.40
+D005,Paracetamol,Paracetamol 500mg,IR,Tablet,10,3.50
+D006,Paracetamol,Paracetamol 650mg,IR,Tablet,10,4.80
+D007,Pantoprazole,Pantoprazole 40mg,IR,Tablet,10,11.20
+D008,Pantoprazole + Domperidone,Pantoprazole 40mg + Domperidone 10mg,IR,Tablet,10,16.30
+D009,Metformin,Metformin HCl 500mg,SR,Tablet,10,9.80
+D010,Metformin,Metformin HCl 500mg,IR,Tablet,10,7.50
+D011,Metformin + Glimepiride,Metformin HCl 500mg + Glimepiride 1mg,SR,Tablet,10,13.60
+D012,Metformin + Glimepiride,Metformin HCl 500mg + Glimepiride 2mg,SR,Tablet,10,15.20
+D013,Levothyroxine Sodium,Levothyroxine Sodium 50mcg,IR,Tablet,10,8.30
+D014,Aspirin,Aspirin 75mg,IR,Tablet,10,2.90
+D015,Amoxicillin + Clavulanate,Amoxicillin 500mg + Clavulanic Acid 125mg,IR,Tablet,10,38.60
+D016,Montelukast + Levocetirizine,Montelukast 10mg + Levocetirizine 5mg,IR,Tablet,10,21.70
+D017,Calcium Carbonate + Vitamin D3,Calcium Carbonate 500mg + Vitamin D3 250IU,IR,Tablet,10,14.70

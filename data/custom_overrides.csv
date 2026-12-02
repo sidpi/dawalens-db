@@ -1,0 +1,18 @@
+brand_name,manufacturer,price_inr,pack_size,raw_composition,release_type,dosage_form,therapeutic_class,plain_category,common_use_en,safety_caution
+Sumo,Micro Labs,32.00,15 tablets,Nimesulide 100mg + Paracetamol 325mg,IR,Tablet,NSAID combination,Fever / Pain,Relieves fever and mild to moderate body pain.,Use caution in kidney or liver conditions
+Sumo Cold,Micro Labs,68.00,10 tablets,Paracetamol 500mg + Phenylephrine 10mg + Chlorpheniramine 2mg,IR,Tablet,Cold combination,Allergy / Cold,Relieves cold symptoms such as blocked nose sneezing and fever.,May cause drowsiness
+Telma 40,Glenmark Pharmaceuticals,129.50,15 tablets,Telmisartan 40mg,IR,Tablet,Angiotensin receptor blocker,Blood Pressure (BP),Lowers high blood pressure and protects the heart and kidneys.,Use caution in kidney or liver conditions
+Telma-H,Glenmark Pharmaceuticals,169.00,15 tablets,Telmisartan 40mg + Hydrochlorothiazide 12.5mg,IR,Tablet,Angiotensin receptor blocker + diuretic,Blood Pressure (BP),Lowers high blood pressure by relaxing vessels and removing extra fluid.,Use caution in kidney or liver conditions
+Pan 40,Alkem Laboratories,112.00,15 tablets,Pantoprazole 40mg,IR,Tablet,Proton pump inhibitor,Acidity / Gas,Reduces excess stomach acid and relieves acidity and heartburn.,
+Pan-D,Alkem Laboratories,149.00,15 tablets,Pantoprazole 40mg + Domperidone 10mg,IR,Tablet,Proton pump inhibitor + antiemetic,Acidity / Gas,Reduces acid and helps with nausea and vomiting.,
+Glycomet 500 SR,USV Private,78.00,20 tablets,Metformin HCl 500mg,SR,Tablet,Biguanide,Sugar (Diabetes),Controls type 2 blood sugar when diet and exercise are not enough.,Use caution in kidney conditions
+Glycomet-GP 1,USV Private,112.00,15 tablets,Metformin HCl 500mg + Glimepiride 1mg,SR,Tablet,Biguanide + sulfonylurea,Sugar (Diabetes),Controls type 2 blood sugar using two medicines together.,Risk of low blood sugar
+Glycomet-GP 2,USV Private,138.00,15 tablets,Metformin HCl 500mg + Glimepiride 2mg,SR,Tablet,Biguanide + sulfonylurea,Sugar (Diabetes),Controls type 2 blood sugar using two medicines together.,Risk of low blood sugar
+Dolo 650,Micro Labs,34.50,15 tablets,Paracetamol 650mg,IR,Tablet,Analgesic antipyretic,Fever / Pain,Reduces fever and relieves body pain.,Do not exceed the daily dose
+Amlong 5,Micro Labs,42.00,15 tablets,Amlodipine 5mg,IR,Tablet,Calcium channel blocker,Blood Pressure (BP),Relaxes blood vessels to lower blood pressure and prevent chest pain.,
+Atorva 10,Zydus Cadila,88.00,15 tablets,Atorvastatin 10mg,IR,Tablet,Statin,Cholesterol,Lowers bad cholesterol to reduce the risk of heart attack and stroke.,Use caution in liver conditions
+Thyronorm 50,Abbott India,178.00,120 tablets,Levothyroxine Sodium 50mcg,IR,Tablet,Thyroid hormone,Thyroid,Replaces thyroid hormone in underactive thyroid disease.,Take on an empty stomach
+Ecosprin 75,USV Private,18.00,14 tablets,Aspirin 75mg,IR,Tablet,Antiplatelet,Heart / Blood Thinner,Helps prevent blood clots heart attack and stroke.,Use caution with bleeding risk
+Augmentin 625 Duo,GlaxoSmithKline,224.00,10 tablets,Amoxicillin 500mg + Clavulanic Acid 125mg,IR,Tablet,Penicillin antibiotic,Antibiotic (Infection),Treats bacterial infections of the chest ears throat and urinary tract.,Complete the full course
+Montair-LC,Cipla,186.00,10 tablets,Montelukast 10mg + Levocetirizine 5mg,IR,Tablet,Leukotriene antagonist + antihistamine,Allergy / Cold,Controls allergy sneezing runny nose and asthma symptoms.,May cause drowsiness
+Shelcal 500,Torrent Pharmaceuticals,135.00,15 tablets,Calcium Carbonate 500mg + Vitamin D3 250IU,IR,Tablet,Calcium supplement,Vitamin / Supplement,Supports healthy bones teeth and calcium levels.,

@@ -1,0 +1,8 @@
+raw/
+dist/
+target/
+kaggle.json
+*.db
+*.zst
+*.parquet
+Cargo.lock
