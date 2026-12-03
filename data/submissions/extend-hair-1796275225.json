@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "brand_name": "Extend Hair",
+  "raw_composition": "Each film coated tablet contains: Biotin USP 10 mg L-Arginine IP 50 mg L-Cysteine 50 mg L-Lysine Hydrochloride USP 20 mg DL-Methionine BP 40 mg Myo-Inositol BP 10 mg Ferrous Fumarate IP Eq. to Elemental Iron 10 mg Zinc Sulphate Monohydrate IP 25 mg Copper Sulphate Pentahydrate BP 2 mg Sodium Selenite Pentahydrate BP Eq. to Elemental Selenium 65 mcg Calcium Pantothenate IP 200 mg Niacinamide IP 50 mg Lycopene Preparation 10% USP 6 mg Cholecalciferol (Vitamin D3) IP 500 IU",
+  "canonical_salt_key": "eachfilmcoatedtabletcontainsbiotin10mglarginine50mglcysteine50mgllysinehydrochloride20mgdlmethionine40mgmyoinositol10mgferrousfumarateeq.elementaliron10mgzincsulphatemonohydrate25mgcoppersulphatepentahydrate2mgsodiumselenitepentahydrateeq.elementalselenium65mcgcalciumpantothenate200mgniacinamide50mglycopenepreparation106mgcholecalciferolvitamind3500iu",
+  "release_type": "IR",
+  "dosage_form": "tablet",
+  "manufacturer": "KLM Laboratories",
+  "pack_size": "10",
+  "price_inr": 239.0,
+  "plain_category": "General Medicine",
+  "common_use_en": "support hair health",
+  "source_note": "submitted_from_dawalens_mobile",
+  "original_extraction": {
+    "brand_text": "Extend Hair",
+    "composition_text": "Each film coated tablet contains: Biotin USP 10 mg L-Arginine IP 50 mg L-Cysteine 50 mg L-Lysine Hydrochloride USP 20 mg DL-Methionine BP 40 mg Myo-Inositol BP 10 mg Ferrous Fumarate IP Eq. to Elemental Iron 10 mg Zinc Sulphate Monohydrate IP 25 mg Copper Sulphate Pentahydrate BP 2 mg Sodium Selenite Pentahydrate BP Eq. to Elemental Selenium 65 mcg Calcium Pantothenate IP 200 mg Niacinamide IP 50 mg Lycopene Preparation 10% USP 6 mg Cholecalciferol (Vitamin D3) IP 500 IU",
+    "confidence": 0.95,
+    "is_cut_or_partial": false,
+    "quality_issue": "none",
+    "salt_text": [
+      "Biotin",
+      "L-Arginine",
+      "L-Cysteine",
+      "L-Lysine Hydrochloride",
+      "DL-Methionine",
+      "Myo-Inositol",
+      "Ferrous Fumarate",
+      "Elemental Iron",
+      "Zinc Sulphate Monohydrate",
+      "Copper Sulphate Pentahydrate",
+      "Sodium Selenite Pentahydrate",
+      "Elemental Selenium",
+      "Calcium Pantothenate",
+      "Niacinamide",
+      "Lycopene Preparation",
+      "Cholecalciferol"
+    ],
+    "strengths": [
+      "10 mg",
+      "50 mg",
+      "20 mg",
+      "40 mg",
+      "25 mg",
+      "2 mg",
+      "65 mcg",
+      "200 mg",
+      "6 mg",
+      "500 IU"
+    ]
+  },
+  "submitted_at": "2026-12-03T05:20:25Z"
+}
